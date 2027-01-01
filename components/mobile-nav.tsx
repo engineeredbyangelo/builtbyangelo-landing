@@ -13,14 +13,14 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex size-11 items-center justify-center rounded-md border transition-colors duration-150 hover:bg-muted md:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-md border border-white/12 transition-colors duration-150 hover:bg-white/[0.06] md:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" aria-hidden="true" />
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[min(86vw,360px)] bg-background p-6"
+        className="w-[min(86vw,360px)] border-white/10 bg-background p-6"
         onCloseAutoFocus={(e) => {
           const href = pending.current
           if (!href) return
@@ -48,7 +48,7 @@ export function MobileNav() {
                     pending.current = item.href
                     setOpen(false)
                   }}
-                  className="flex min-h-12 items-center border-b text-lg transition-colors duration-150 hover:text-brand"
+                  className="flex min-h-12 items-center border-b border-border text-lg transition-colors duration-150 hover:text-brand"
                 >
                   {item.label}
                 </a>

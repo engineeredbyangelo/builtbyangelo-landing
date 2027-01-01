@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f6f4ee",
-  colorScheme: "light",
+  themeColor: "#14171c",
+  colorScheme: "dark",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Marks JS as available so scroll-reveal styles apply; content stays visible without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="min-h-full">
+      <body className="grain min-h-full">
         <a
           href="#main"
           className="sr-only z-50 rounded-md bg-foreground px-4 py-3 text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

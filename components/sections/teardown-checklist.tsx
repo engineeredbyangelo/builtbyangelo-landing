@@ -19,15 +19,18 @@ export function TeardownChecklist() {
   const count = items.filter((i) => checked[i.id]).length
 
   return (
-    <div className="rounded-xl border bg-card p-6 sm:p-8">
-      <h3 className="text-2xl font-semibold tracking-tight">{copy.checklist.heading}</h3>
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface/70 p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-10">
+      <div aria-hidden="true" className="tex-dots pointer-events-none absolute inset-x-0 top-0 h-40 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
+      <div className="relative grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+      <div>
+      <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{copy.checklist.heading}</h3>
       <p className="mt-2 leading-relaxed text-muted-foreground">
         <RichText text={copy.checklist.intro} />
       </p>
 
-      <div className="mt-6 flex gap-1.5" aria-hidden="true">
+      <div className="mt-8 flex gap-1.5" aria-hidden="true">
         {items.map((item, i) => (
-          <div key={item.id} className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+          <div key={item.id} className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.07]">
             <motion.div
               className="h-full w-full origin-left bg-brand"
               initial={false}
@@ -41,8 +44,9 @@ export function TeardownChecklist() {
         <strong className="font-semibold">{count} of 5 marked as covered.</strong>{" "}
         <span className="text-muted-foreground">{copy.checklist.note}</span>
       </p>
+      </div>
 
-      <ol className="mt-6 divide-y border-y">
+      <ol className="divide-y divide-border border-y border-border lg:self-start">
         {items.map((item, i) => {
           const inputId = `check-${item.id}`
           const isOpen = !!open[item.id]
@@ -55,7 +59,7 @@ export function TeardownChecklist() {
                       id={inputId}
                       checked={!!checked[item.id]}
                       onCheckedChange={(v) => setChecked((s) => ({ ...s, [item.id]: v === true }))}
-                      className="mt-0.5 size-5 border-foreground/40 data-[state=checked]:border-brand data-[state=checked]:bg-brand"
+                      className="mt-0.5 size-5 border-white/30 data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-brand-ink"
                     />
                     <label htmlFor={inputId} className="cursor-pointer leading-relaxed">
                       <span className="mr-1 font-mono text-sm text-muted-foreground">{i + 1}.</span>
@@ -83,6 +87,7 @@ export function TeardownChecklist() {
           )
         })}
       </ol>
+      </div>
     </div>
   )
 }

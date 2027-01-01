@@ -1,35 +1,37 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* One light editorial theme, with dark "terminal" surfaces for the diff and closing CTA. */
+/* Dark slate theme with textured surfaces. */
 :root {
-  color-scheme: light;
-  --radius: 0.5rem;
-  --background: #f6f4ee;
-  --foreground: #16150f;
-  --card: #fbfaf6;
-  --card-foreground: #16150f;
-  --popover: #fbfaf6;
-  --popover-foreground: #16150f;
-  --primary: #16150f;
-  --primary-foreground: #f6f4ee;
-  --secondary: #ebe8df;
-  --secondary-foreground: #16150f;
-  --muted: #ebe8df;
-  --muted-foreground: #57544b;
-  --accent: #ebe8df;
-  --accent-foreground: #16150f;
-  --destructive: #b42318;
-  --border: #dcd8cc;
-  --input: #cdc8ba;
-  --ring: #1d46c4;
-  --brand: #1d46c4;
-  --brand-soft: #e3e8f8;
-  --term: #121210;
-  --term-2: #1c1b18;
-  --term-fg: #ecebe6;
-  --term-muted: #a4a29a;
-  --term-border: #33322d;
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: #14171c;
+  --foreground: #e8eaed;
+  --card: #1a1e24;
+  --card-foreground: #e8eaed;
+  --popover: #1a1e24;
+  --popover-foreground: #e8eaed;
+  --primary: #e8eaed;
+  --primary-foreground: #14171c;
+  --secondary: #232830;
+  --secondary-foreground: #e8eaed;
+  --muted: #232830;
+  --muted-foreground: #9ba4ae;
+  --accent: #232830;
+  --accent-foreground: #e8eaed;
+  --destructive: #ff7b72;
+  --border: #2b3139;
+  --input: #363d47;
+  --ring: #8fb3ff;
+  --brand: #8fb3ff;
+  --brand-ink: #0b1222;
+  --brand-soft: rgba(143, 179, 255, 0.1);
+  --surface: #1a1e24;
+  --term: #0d0f13;
+  --term-2: #161a20;
+  --term-fg: #e8eaed;
+  --term-muted: #9ba4ae;
+  --term-border: #2b3139;
   --term-add: #7ee2a8;
   --term-del: #ff9b8f;
 }
@@ -57,6 +59,8 @@
   --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-surface: var(--surface);
   --color-term: var(--term);
   --color-term-2: var(--term-2);
   --color-term-fg: var(--term-fg);
@@ -75,12 +79,16 @@
     @apply border-border outline-ring/50;
   }
   html {
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
   }
   body {
     @apply bg-background text-foreground font-sans;
     overflow-x: clip;
+  }
+  ::selection {
+    background: rgba(143, 179, 255, 0.3);
   }
   a:focus-visible,
   button:focus-visible,
@@ -168,4 +176,55 @@
     opacity: 0;
     transform: translateY(-4px);
   }
+}
+
+/* ---------- Textures ---------- */
+
+/* Film grain over the whole page (static, no animation). */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Blueprint grid, faded out from the top. */
+@utility tex-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%);
+}
+
+/* Dot matrix. */
+@utility tex-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+
+/* Diagonal hatching for bands. */
+@utility tex-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.035) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* Soft light pool in the accent hue. */
+@utility tex-glow {
+  background:
+    radial-gradient(40rem 26rem at 78% 18%, rgba(143, 179, 255, 0.13), transparent 70%),
+    radial-gradient(30rem 20rem at 8% 90%, rgba(126, 226, 168, 0.05), transparent 70%);
+}
+
+/* A hairline that fades at both ends. */
+@utility rule-fade {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border) 15%, var(--border) 85%, transparent);
 }

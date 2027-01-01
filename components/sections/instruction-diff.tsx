@@ -17,12 +17,12 @@ export function InstructionDiff() {
   const panel = hero.diff[view]
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-term-border bg-term text-term-fg shadow-[0_24px_60px_-30px_rgba(22,21,15,0.55)]">
+    <figure className="overflow-hidden rounded-xl border border-white/10 bg-term/95 text-term-fg shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] ring-1 ring-black/50 backdrop-blur">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-term-border bg-term-2 px-4 py-3">
         <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="size-2.5 rounded-full bg-[#febc2e]" />
-          <span className="size-2.5 rounded-full bg-[#28c840]" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
         </div>
         <ToggleGroup
           type="single"

@@ -6,10 +6,10 @@ import { faq } from "@/content/landing"
 /** Answers are rendered in the server HTML (forceMount) and hidden when closed, so search engines see them. */
 export function FaqList() {
   return (
-    <Accordion type="single" collapsible defaultValue="faq-0" className="mt-10 border-t">
+    <Accordion type="single" collapsible defaultValue="faq-0" className="border-t border-border">
       {faq.items.map((item, i) => (
-        <AccordionItem key={item.q} value={`faq-${i}`} className="last:border-b">
-          <AccordionTrigger className="min-h-14 items-center py-5 text-left text-lg font-semibold hover:no-underline [&[data-state=open]]:text-brand">
+        <AccordionItem key={item.q} value={`faq-${i}`} className="border-border last:border-b">
+          <AccordionTrigger className="min-h-14 items-center py-5 text-left text-lg font-semibold hover:no-underline transition-colors duration-150 hover:text-brand [&[data-state=open]]:text-brand">
             {item.q}
           </AccordionTrigger>
           <AccordionContent

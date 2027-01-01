@@ -19,7 +19,7 @@ export function RepoEstimator() {
       : `one-time setup = ${usd(estimator.base)} + ${n - 1} × ${usd(estimator.extra)}.`
 
   return (
-    <div className="grid gap-6 rounded-xl border bg-card p-6 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
+    <div className="tex-hatch flex flex-col gap-8 rounded-2xl border border-white/10 bg-surface/40 p-6 sm:p-8">
       <div>
         <h3 id="estimator-title" className="text-xl font-semibold tracking-tight">
           {estimator.heading}
@@ -30,13 +30,13 @@ export function RepoEstimator() {
           onValueChange={(v) => v && setRepos(v)}
           aria-labelledby="estimator-title"
           variant="outline"
-          className="mt-4 w-full bg-background sm:w-auto"
+          className="mt-4 w-full bg-background"
         >
           {estimator.options.map((o) => (
             <ToggleGroupItem
               key={o.repos}
               value={String(o.repos)}
-              className="h-11 flex-1 px-4 text-sm transition-colors duration-150 data-[state=on]:bg-foreground data-[state=on]:text-background sm:flex-none"
+              className="h-11 flex-1 border-white/12 px-4 text-sm transition-colors duration-150 hover:bg-white/[0.06] hover:text-foreground data-[state=on]:bg-foreground data-[state=on]:text-background"
             >
               {o.label}
             </ToggleGroupItem>
@@ -53,7 +53,7 @@ export function RepoEstimator() {
             transition={{ duration: 0.18 }}
             className="leading-relaxed"
           >
-            <strong className="block font-mono text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">
+            <strong className="block font-mono text-5xl font-semibold tracking-tight tabular-nums text-foreground">
               {usd(total)}
             </strong>
             <span className="mt-2 block text-muted-foreground">

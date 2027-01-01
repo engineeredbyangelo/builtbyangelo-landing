@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
         cacheComponents: true,
         partialPrefetching: true,
       }),
+  // Screenshots are pre-optimized WebP files, and static export has no image server.
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {

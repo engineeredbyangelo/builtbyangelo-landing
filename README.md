@@ -38,6 +38,8 @@ With a custom domain, Pages reports an empty base path and the site is served fr
 
 ## Notes
 
-- One light theme (warm off-white with dark terminal surfaces for the diff, guarantee band, final CTA and footer).
+- One dark slate theme with static textures: a film-grain overlay, a blueprint grid in the hero and closing sections, dot and hatch patterns, and soft accent glows (`app/globals.css`).
+- On desktop a continuous left rail with section markers links the sections (`components/section-shell.tsx`).
+- `assets/builds/`: screenshots of the real products (Yoken's demo run, the ContextOps demo workspace, AuditReady's audit trail, SpecMirror's product page), pre-optimized as WebP and imported statically so they work under the Pages base path. The ContextOps shots keep the demo's "sample workspace" banner visible.
 - Scroll reveals only hide content once JavaScript has run (`.js` class on `<html>`), so the page is fully readable without JS. Reduced-motion users see everything in its final state.
 - The self-check keeps its state in memory only. The page has no forms, cookies, analytics or storage.

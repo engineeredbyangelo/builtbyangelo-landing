@@ -12,8 +12,8 @@ export function AgentLoop() {
   const [active, setActive] = useState(0)
   const reduce = useReducedMotion()
   return (
-    <div className="rounded-xl border border-term-border bg-term p-5 text-term-fg sm:p-6">
-      <ol className="grid gap-2" aria-label="Yoken agent loop">
+    <div className="rounded-xl border border-white/10 bg-term p-3 text-term-fg shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]">
+      <ol className="grid gap-1" aria-label="Yoken agent loop">
         {steps.map((step, i) => {
           const on = i === active
           return (

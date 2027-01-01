@@ -9,7 +9,7 @@ export function RichText({ text }: { text: string }) {
         part.startsWith("`") && part.endsWith("`") ? (
           <code
             key={i}
-            className="rounded-sm bg-muted px-1 py-px font-mono text-[0.9em] [overflow-wrap:anywhere]"
+            className="rounded-[4px] border border-white/10 bg-white/[0.05] px-1 py-px font-mono text-[0.88em] text-foreground [overflow-wrap:anywhere]"
           >
             {part.slice(1, -1)}
           </code>

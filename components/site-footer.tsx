@@ -9,7 +9,7 @@ const social = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-term-border bg-term text-term-muted">
+    <footer className="border-t border-white/[0.07] bg-term text-term-muted">
       <div className="container-page flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-8 text-sm">
         <p>{footer.line}</p>
         <ul className="flex flex-wrap items-center gap-1">

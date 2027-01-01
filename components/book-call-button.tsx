@@ -18,10 +18,10 @@ export function BookCallButton({ className, size = "lg", tone = "brand" }: Props
       className={cn(
         "transition-colors duration-150",
         size === "lg" && "h-12 px-6 text-base",
-        tone === "brand" && "bg-brand text-white hover:bg-brand/90",
-        tone === "dark" && "bg-foreground text-background hover:bg-foreground/85",
-        tone === "light" &&
-          "bg-term-fg text-term hover:bg-white focus-visible:outline-term-fg",
+        tone === "brand" &&
+          "bg-brand text-brand-ink shadow-[0_0_0_1px_rgba(143,179,255,0.4),0_10px_30px_-10px_rgba(143,179,255,0.55)] hover:bg-[#a9c5ff]",
+        tone === "dark" && "border border-white/12 bg-white/[0.06] text-foreground hover:bg-white/[0.1]",
+        tone === "light" && "bg-foreground text-background hover:bg-white",
         className,
       )}
     >
