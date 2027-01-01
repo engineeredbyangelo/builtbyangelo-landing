@@ -12,7 +12,7 @@ export function AgentLoop() {
   const [active, setActive] = useState(0)
   const reduce = useReducedMotion()
   return (
-    <div className="rounded-xl border border-white/10 bg-term p-3 text-term-fg shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)]">
+    <div className="rounded-[6px] bg-graphite-3 p-2 text-term-fg ring-1 ring-paper/12">
       <ol className="grid gap-1" aria-label="Yoken agent loop">
         {steps.map((step, i) => {
           const on = i === active
@@ -23,14 +23,14 @@ export function AgentLoop() {
                 aria-pressed={on}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "relative flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-left font-mono text-sm transition-colors duration-150 focus-visible:outline-term-fg",
-                  on ? "text-term" : "text-term-fg hover:bg-term-2",
+                  "relative flex min-h-11 w-full items-center gap-3 rounded-[4px] px-3 text-left font-mono text-[11.5px] transition-colors duration-150",
+                  on ? "text-graphite-3" : "text-term-fg hover:bg-term-2",
                 )}
               >
                 {on && (
                   <motion.span
                     layoutId="loop-marker"
-                    className="absolute inset-0 rounded-lg bg-term-add"
+                    className="absolute inset-0 rounded-[4px] bg-lime"
                     transition={reduce ? { duration: 0 } : { type: "spring", bounce: 0.15, duration: 0.35 }}
                     aria-hidden="true"
                   />

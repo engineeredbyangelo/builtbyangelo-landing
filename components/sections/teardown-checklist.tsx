@@ -19,20 +19,20 @@ export function TeardownChecklist() {
   const count = items.filter((i) => checked[i.id]).length
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface/70 p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-10">
-      <div aria-hidden="true" className="tex-dots pointer-events-none absolute inset-x-0 top-0 h-40 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
+    <div className="relative overflow-hidden rounded-[6px] bg-graphite-3/80 p-6 ring-1 ring-paper/10 sm:p-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-lime" />
       <div className="relative grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
       <div>
-      <h3 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{copy.checklist.heading}</h3>
-      <p className="mt-2 leading-relaxed text-muted-foreground">
+      <h3 className="font-wide text-2xl leading-[1.02] font-extrabold tracking-tight text-balance uppercase sm:text-[1.8rem]">{copy.checklist.heading}</h3>
+      <p className="mt-4 text-[1.05rem] leading-relaxed text-paper/75">
         <RichText text={copy.checklist.intro} />
       </p>
 
       <div className="mt-8 flex gap-1.5" aria-hidden="true">
         {items.map((item, i) => (
-          <div key={item.id} className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.07]">
+          <div key={item.id} className="h-3 flex-1 overflow-hidden bg-paper/[0.08]">
             <motion.div
-              className="h-full w-full origin-left bg-brand"
+              className="h-full w-full origin-left bg-lime"
               initial={false}
               animate={{ scaleX: i < count ? 1 : 0 }}
               transition={{ duration: reduce ? 0 : 0.15 }}
@@ -40,13 +40,13 @@ export function TeardownChecklist() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-sm" aria-live="polite">
-        <strong className="font-semibold">{count} of 5 marked as covered.</strong>{" "}
+      <p className="mt-4 text-[15px] leading-relaxed" aria-live="polite">
+        <strong className="font-mono text-[12px] font-semibold text-lime">{count} of 5 marked as covered.</strong>{" "}
         <span className="text-muted-foreground">{copy.checklist.note}</span>
       </p>
       </div>
 
-      <ol className="divide-y divide-border border-y border-border lg:self-start">
+      <ol className="divide-y divide-dashed divide-paper/12 border-y border-paper/12 lg:self-start">
         {items.map((item, i) => {
           const inputId = `check-${item.id}`
           const isOpen = !!open[item.id]
@@ -59,15 +59,15 @@ export function TeardownChecklist() {
                       id={inputId}
                       checked={!!checked[item.id]}
                       onCheckedChange={(v) => setChecked((s) => ({ ...s, [item.id]: v === true }))}
-                      className="mt-0.5 size-5 border-white/30 data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-brand-ink"
+                      className="mt-1 size-5 rounded-[3px] border-paper/40 data-[state=checked]:border-lime data-[state=checked]:bg-lime data-[state=checked]:text-graphite-3"
                     />
-                    <label htmlFor={inputId} className="cursor-pointer leading-relaxed">
-                      <span className="mr-1 font-mono text-sm text-muted-foreground">{i + 1}.</span>
+                    <label htmlFor={inputId} className="cursor-pointer text-[1.05rem] leading-relaxed">
+                      <span className="mr-1.5 font-mono text-[11px] text-muted-foreground">{i + 1}.</span>
                       <strong className="font-semibold">{item.title}</strong> {item.statement}
                     </label>
                   </div>
                   <CollapsibleTrigger
-                    className="ml-8 inline-flex min-h-9 shrink-0 items-center gap-1 self-start rounded-md px-2 text-sm font-medium text-brand transition-colors duration-150 hover:bg-brand-soft sm:ml-0"
+                    className="ml-8 inline-flex min-h-9 shrink-0 items-center gap-1 self-start rounded-[3px] px-2 font-mono text-[11px] text-brand transition-colors duration-150 hover:bg-brand-soft sm:ml-0"
                   >
                     {isOpen ? copy.checklist.hideLabel : copy.checklist.showLabel}
                     <ChevronDown
@@ -77,7 +77,7 @@ export function TeardownChecklist() {
                   </CollapsibleTrigger>
                 </div>
                 <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                  <p className="mt-3 ml-8 border-l-2 border-brand/40 pl-4 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-3 ml-8 border-l border-dashed border-brand/60 pl-4 text-[15px] leading-relaxed text-paper/70 italic">
                     <span className="sr-only">Detail: </span>
                     {item.detail}
                   </p>

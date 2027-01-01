@@ -38,8 +38,9 @@ With a custom domain, Pages reports an empty base path and the site is served fr
 
 ## Notes
 
-- One dark slate theme with static textures: a film-grain overlay, a blueprint grid in the hero and closing sections, dot and hatch patterns, and soft accent glows (`app/globals.css`).
-- On desktop a continuous left rail with section markers links the sections (`components/section-shell.tsx`).
+- Design concept, "the diff": the page reads like one long reviewed change. A graphite slate ground with warm paper-white type, one safety-vermilion accent and lime for additions. Each section opens with a git hunk header (`@@ -02 +02 @@ #offer`), and a measuring ruler runs down the left edge on desktop (`components/section-shell.tsx`).
+- Type: Anybody (expanded width) for headlines, Newsreader for body text, Martian Mono for code and labels, all via `next/font`.
+- Textures and motion live in `app/globals.css`: paper grain, ruler, engineering grid, hatching, crop marks and a CSS-only load sequence (headline words rise from a mask, diff lines type in, the insertion mark draws under "today.").
 - `assets/builds/`: screenshots of the real products (Yoken's demo run, the ContextOps demo workspace, AuditReady's audit trail, SpecMirror's product page), pre-optimized as WebP and imported statically so they work under the Pages base path. The ContextOps shots keep the demo's "sample workspace" banner visible.
 - Scroll reveals only hide content once JavaScript has run (`.js` class on `<html>`), so the page is fully readable without JS. Reduced-motion users see everything in its final state.
 - The self-check keeps its state in memory only. The page has no forms, cookies, analytics or storage.

@@ -13,14 +13,14 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex size-11 items-center justify-center rounded-md border border-white/12 transition-colors duration-150 hover:bg-white/[0.06] md:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-[4px] ring-1 ring-paper/20 transition-colors duration-150 hover:bg-paper/[0.06] md:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" aria-hidden="true" />
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[min(86vw,360px)] border-white/10 bg-background p-6"
+        className="w-[min(86vw,360px)] border-paper/10 bg-graphite p-6"
         onCloseAutoFocus={(e) => {
           const href = pending.current
           if (!href) return
@@ -35,7 +35,7 @@ export function MobileNav() {
           }, 50)
         }}
       >
-        <SheetTitle className="text-lg">BuiltByAngelo</SheetTitle>
+        <SheetTitle className="font-wide text-base font-black uppercase">BuiltByAngelo</SheetTitle>
         <SheetDescription className="sr-only">Page sections</SheetDescription>
         <nav aria-label="Mobile">
           <ul className="mt-2 flex flex-col">
@@ -48,7 +48,7 @@ export function MobileNav() {
                     pending.current = item.href
                     setOpen(false)
                   }}
-                  className="flex min-h-12 items-center border-b border-border text-lg transition-colors duration-150 hover:text-brand"
+                  className="flex min-h-12 items-center border-b border-dashed border-paper/15 font-wide text-lg font-extrabold uppercase transition-colors duration-150 hover:text-brand"
                 >
                   {item.label}
                 </a>
@@ -56,7 +56,7 @@ export function MobileNav() {
             ))}
           </ul>
         </nav>
-        <BookCallButton className="mt-4 w-full" />
+        <BookCallButton className="mt-6 w-full" />
       </SheetContent>
     </Sheet>
   )

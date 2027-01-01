@@ -8,27 +8,22 @@ import { external, links } from "@/lib/links"
 import { cn } from "@/lib/utils"
 import { StatBars } from "./stat-bars"
 
-/** Ten repositories, nine drifted: each pair of bars is CLAUDE.md and AGENTS.md. */
+/** Ten repositories; in nine, CLAUDE.md and AGENTS.md no longer line up. */
 function DriftMatrix() {
   return (
-    <div aria-hidden="true" className="grid grid-cols-10 gap-1.5 sm:gap-2">
+    <div aria-hidden="true" className="grid grid-cols-10 gap-1.5">
       {Array.from({ length: 10 }, (_, i) => {
         const drifted = i < 9
         return (
           <div
             key={i}
             className={cn(
-              "flex aspect-[3/4] flex-col justify-center gap-1 rounded-[5px] border px-1 sm:px-1.5",
-              drifted ? "border-term-del/30 bg-term-del/[0.06]" : "border-term-add/40 bg-term-add/[0.08]",
+              "flex aspect-[3/4] flex-col justify-center gap-[5px] rounded-[3px] px-1 ring-1",
+              drifted ? "bg-brand/[0.08] ring-brand/35" : "bg-lime/10 ring-lime/50",
             )}
           >
-            <span className={cn("h-[3px] rounded-full", drifted ? "w-full bg-term-del/70" : "w-full bg-term-add/80")} />
-            <span
-              className={cn(
-                "h-[3px] rounded-full",
-                drifted ? "ml-[30%] w-[70%] bg-term-del/40" : "w-full bg-term-add/80",
-              )}
-            />
+            <span className={cn("h-[3px] w-full", drifted ? "bg-brand" : "bg-lime")} />
+            <span className={cn("h-[3px]", drifted ? "ml-[35%] w-[65%] bg-brand/50" : "w-full bg-lime")} />
           </div>
         )
       })}
@@ -39,59 +34,64 @@ function DriftMatrix() {
 export function Problem() {
   return (
     <SectionShell id="problem" index="01" labelledBy="problem-title">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-14">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="problem-title">{problem.heading}</SectionHeading>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-7 text-[1.15rem] leading-[1.65] text-paper/80">
             <RichText text={problem.intro} />
           </p>
-          <ul className="mt-8 flex flex-col gap-1 text-sm">
-            {problem.sources.map((s) => (
-              <li key={s.key}>
-                <a
-                  href={links.sources[s.key]}
-                  {...external}
-                  className="inline-flex min-h-9 items-start gap-1.5 rounded-sm py-1 text-muted-foreground underline decoration-white/15 underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-foreground"
-                >
-                  {s.label}
-                  <ArrowUpRight className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
         </Reveal>
 
         <div className="min-w-0">
           <Reveal>
             <StatBars />
           </Reveal>
-          <div className="rule-fade my-12" />
-          <Reveal>
-            <div className="grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10">
-              <p className="font-mono text-6xl leading-none font-semibold tracking-tight whitespace-nowrap text-foreground sm:text-7xl">
-                {problem.jackdaw.figure}
-              </p>
+          <Reveal className="mt-14">
+            <p className="font-xwide text-[3.6rem] leading-[0.85] font-black tracking-[-0.05em] whitespace-nowrap text-brand sm:text-[5.5rem]">
+              {problem.jackdaw.figure}
+            </p>
+            <div className="mt-6 max-w-[34rem]">
               <DriftMatrix />
             </div>
-            <p className="mt-6 max-w-[60ch] leading-relaxed text-muted-foreground">
+          </Reveal>
+          <Reveal>
+            <p className="mt-6 max-w-[58ch] text-[1.1rem] leading-[1.65] text-paper/80">
               <RichText text={problem.jackdaw.body} />
             </p>
           </Reveal>
         </div>
       </div>
 
-      <ol className="mt-20 grid gap-10 md:grid-cols-3 md:gap-10">
+      <ol className="mt-20 grid border-t border-paper/15 md:grid-cols-3">
         {problem.issues.map((issue, i) => (
-          <Reveal as="li" key={issue.title} className="relative pt-6">
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-brand/70 via-border to-transparent" />
-            <span aria-hidden="true" className="font-mono text-xs text-brand">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-2 text-lg font-semibold">{issue.title}</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{issue.body}</p>
+          <Reveal
+            as="li"
+            key={issue.title}
+            className="border-b border-paper/15 py-8 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0"
+          >
+            <p aria-hidden="true" className="font-mono text-[11px] text-brand">
+              − {String(i + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-3 font-wide text-lg font-extrabold tracking-tight uppercase">{issue.title}</h3>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-paper/75">{issue.body}</p>
           </Reveal>
         ))}
       </ol>
+
+      <ul className="mt-10 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-8">
+        {problem.sources.map((s) => (
+          <li key={s.key}>
+            <a
+              href={links.sources[s.key]}
+              {...external}
+              className="group inline-flex min-h-10 items-start gap-1.5 py-1 font-mono text-[11px] text-muted-foreground transition-colors duration-150 hover:text-paper"
+            >
+              <span className="underline decoration-paper/20 underline-offset-4 group-hover:decoration-brand">{s.label}</span>
+              <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </SectionShell>
   )
 }

@@ -13,7 +13,7 @@ export function SectionHeading({
     <h2
       id={id}
       className={cn(
-        "text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-[2.6rem] lg:text-[3.1rem]",
+        "font-wide text-[1.7rem] leading-[0.98] font-extrabold tracking-[-0.03em] text-balance uppercase [overflow-wrap:anywhere] min-[400px]:text-[1.9rem] sm:text-[2.5rem] lg:text-[2.2rem] xl:text-[2.6rem]",
         className,
       )}
     >

@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils"
 
 /**
- * Section wrapper that draws the page's continuous left rail (desktop) with a
- * node and a small mono marker, so sections read as one flowing sequence.
+ * Section wrapper. On desktop a measuring ruler runs down the left edge, and
+ * every section opens with a git hunk header (`@@ -02 +02 @@ #offer`), so the
+ * page reads like one long, reviewed diff.
  */
 export function SectionShell({
   id,
@@ -10,6 +11,7 @@ export function SectionShell({
   labelledBy,
   className,
   innerClassName,
+  tone = "default",
   children,
 }: {
   id: string
@@ -17,18 +19,32 @@ export function SectionShell({
   labelledBy: string
   className?: string
   innerClassName?: string
+  tone?: "default" | "inverse"
   children: React.ReactNode
 }) {
+  const inverse = tone === "inverse"
   return (
     <section id={id} aria-labelledby={labelledBy} className={cn("relative overflow-x-clip", className)}>
       <div className="container-page relative">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-6 hidden w-px bg-border lg:block" />
-        <div className={cn("section-y lg:pl-16", innerClassName)}>
-          <p aria-hidden="true" className="relative mb-6 flex items-center gap-3 font-mono text-xs text-muted-foreground">
-            <span className="absolute top-1/2 -left-[68px] hidden size-[9px] -translate-y-1/2 rounded-full border border-brand bg-background ring-4 ring-background lg:block" />
-            <span className="text-brand">{index}</span>
-            <span className="h-px w-8 bg-border" />
-            <span>#{id}</span>
+        <div
+          aria-hidden="true"
+          className={cn("tex-ruler pointer-events-none absolute inset-y-0 left-7 hidden w-[14px] lg:block", inverse && "opacity-40 mix-blend-multiply")}
+        />
+        <div className={cn("section-y lg:pl-20", innerClassName)}>
+          <p
+            aria-hidden="true"
+            className={cn(
+              "mb-8 flex items-center gap-3 font-mono text-[11px] tracking-tight",
+              inverse ? "text-graphite-3/70" : "text-muted-foreground",
+            )}
+          >
+            <span className={inverse ? "text-graphite-3" : "text-brand"}>@@</span>
+            <span>
+              -{index} +{index}
+            </span>
+            <span className={inverse ? "text-graphite-3" : "text-brand"}>@@</span>
+            <span className={inverse ? "text-graphite-3" : "text-foreground/80"}>#{id}</span>
+            <span className={cn("h-px flex-1", inverse ? "bg-graphite-3/25" : "bg-border")} />
           </p>
           {children}
         </div>

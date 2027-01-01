@@ -13,16 +13,16 @@ export function Process() {
       </Reveal>
 
       <div className="relative mt-14">
-        <TimelineLine className="absolute top-2 bottom-2 left-[17px] w-px lg:top-[17px] lg:right-[12.5%] lg:bottom-auto lg:left-0 lg:h-px lg:w-auto" />
+        <TimelineLine className="absolute top-3 bottom-3 left-[19px] w-[2px] lg:top-[19px] lg:right-[12.5%] lg:bottom-auto lg:left-4 lg:h-[2px] lg:w-auto" />
         <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-8">
           {copy.steps.map((step, i) => (
-            <Reveal as="li" key={step.title} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 lg:block">
-              <span className="flex size-9 items-center justify-center rounded-full border border-brand/60 bg-background font-mono text-sm text-brand shadow-[0_0_0_5px_var(--background)]">
-                {i + 1}
+            <Reveal as="li" key={step.title} className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-5 lg:block">
+              <span className="relative flex size-10 rotate-45 items-center justify-center rounded-[4px] bg-graphite ring-2 ring-paper/30 transition-[box-shadow,background-color] duration-200 group-hover:bg-brand group-hover:ring-brand">
+                <span className="-rotate-45 font-mono text-[12px] font-semibold text-paper group-hover:text-brand-ink">{i + 1}</span>
               </span>
-              <div className="lg:mt-7 lg:pr-4">
-                <h3 className="text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{step.body}</p>
+              <div className="lg:mt-8 lg:pr-4">
+                <h3 className="font-wide text-[1.05rem] leading-tight font-extrabold tracking-tight uppercase">{step.title}</h3>
+                <p className="mt-3 text-[1.02rem] leading-relaxed text-paper/75">{step.body}</p>
               </div>
             </Reveal>
           ))}

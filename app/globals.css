@@ -1,44 +1,63 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Dark slate theme with textured surfaces. */
+/*
+ * Theme: "the diff". Graphite slate ground, warm paper ink, one safety-vermilion
+ * accent, lime for additions. Inspired by code review UIs and technical posters.
+ */
 :root {
   color-scheme: dark;
-  --radius: 0.625rem;
-  --background: #14171c;
-  --foreground: #e8eaed;
-  --card: #1a1e24;
-  --card-foreground: #e8eaed;
-  --popover: #1a1e24;
-  --popover-foreground: #e8eaed;
-  --primary: #e8eaed;
-  --primary-foreground: #14171c;
-  --secondary: #232830;
-  --secondary-foreground: #e8eaed;
-  --muted: #232830;
-  --muted-foreground: #9ba4ae;
-  --accent: #232830;
-  --accent-foreground: #e8eaed;
-  --destructive: #ff7b72;
-  --border: #2b3139;
-  --input: #363d47;
-  --ring: #8fb3ff;
-  --brand: #8fb3ff;
-  --brand-ink: #0b1222;
-  --brand-soft: rgba(143, 179, 255, 0.1);
-  --surface: #1a1e24;
-  --term: #0d0f13;
-  --term-2: #161a20;
-  --term-fg: #e8eaed;
-  --term-muted: #9ba4ae;
-  --term-border: #2b3139;
-  --term-add: #7ee2a8;
-  --term-del: #ff9b8f;
+  --radius: 0.375rem;
+
+  --graphite: #2a2e35;
+  --graphite-2: #23272d;
+  --graphite-3: #1c1f24;
+  --graphite-line: #3b4049;
+  --paper: #ece7dc;
+  --paper-dim: #b0b3b8;
+  --vermilion: #ff6a45;
+  --vermilion-ink: #1c1f24;
+  --lime: #c8f26d;
+  --rose: #ff9a8a;
+
+  --background: var(--graphite);
+  --foreground: var(--paper);
+  --card: var(--graphite-2);
+  --card-foreground: var(--paper);
+  --popover: var(--graphite-2);
+  --popover-foreground: var(--paper);
+  --primary: var(--paper);
+  --primary-foreground: var(--graphite-3);
+  --secondary: #323740;
+  --secondary-foreground: var(--paper);
+  --muted: #323740;
+  --muted-foreground: var(--paper-dim);
+  --accent: #323740;
+  --accent-foreground: var(--paper);
+  --destructive: var(--rose);
+  --border: var(--graphite-line);
+  --input: #4a505a;
+  --ring: var(--vermilion);
+
+  --brand: var(--vermilion);
+  --brand-ink: var(--vermilion-ink);
+  --brand-soft: rgba(255, 106, 69, 0.12);
+  --surface: var(--graphite-2);
+  --term: var(--graphite-3);
+  --term-2: #25292f;
+  --term-fg: var(--paper);
+  --term-muted: var(--paper-dim);
+  --term-border: var(--graphite-line);
+  --term-add: var(--lime);
+  --term-del: var(--rose);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-anybody), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-martian), ui-monospace, Menlo, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -58,9 +77,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
   --color-surface: var(--surface);
+  --color-lime: var(--lime);
+  --color-paper: var(--paper);
+  --color-graphite: var(--graphite);
+  --color-graphite-2: var(--graphite-2);
+  --color-graphite-3: var(--graphite-3);
   --color-term: var(--term);
   --color-term-2: var(--term-2);
   --color-term-fg: var(--term-fg);
@@ -68,15 +92,16 @@
   --color-term-border: var(--term-border);
   --color-term-add: var(--term-add);
   --color-term-del: var(--term-del);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
   }
   html {
     overflow-x: clip;
@@ -84,11 +109,18 @@
     scroll-padding-top: 80px;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground;
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
     overflow-x: clip;
+    background-image:
+      radial-gradient(70rem 40rem at 85% -10%, rgba(255, 106, 69, 0.07), transparent 60%),
+      radial-gradient(60rem 50rem at -10% 40%, rgba(200, 242, 109, 0.035), transparent 60%),
+      linear-gradient(180deg, #2c3037 0%, var(--graphite) 30%, #272b31 100%);
   }
   ::selection {
-    background: rgba(143, 179, 255, 0.3);
+    background: var(--lime);
+    color: var(--graphite-3);
   }
   a:focus-visible,
   button:focus-visible,
@@ -96,72 +128,186 @@
   [role="checkbox"]:focus-visible,
   [role="radio"]:focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+    outline-offset: 3px;
   }
 }
 
+/* ---------- Type ---------- */
+
+@utility font-wide {
+  font-family: var(--font-display);
+  font-stretch: 128%;
+}
+@utility font-xwide {
+  font-family: var(--font-display);
+  font-stretch: 150%;
+}
+@utility font-mono-wide {
+  font-family: var(--font-mono);
+  font-stretch: 112.5%;
+}
+
+/* ---------- Layout ---------- */
+
 @utility container-page {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1240px;
   margin-inline: auto;
   padding-inline: 20px;
   @media (width >= 40rem) {
-    padding-inline: 24px;
+    padding-inline: 28px;
   }
 }
 
 @utility section-y {
-  padding-block: 64px;
+  padding-block: 72px;
   @media (width >= 64rem) {
-    padding-block: 104px;
+    padding-block: 120px;
   }
+}
+
+/* ---------- Textures ---------- */
+
+/* Paper grain over the whole page (static). */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Measuring ruler: fine ticks every 8px, long ticks every 64px. */
+@utility tex-ruler {
+  background-image:
+    linear-gradient(to bottom, var(--graphite-line) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 231, 220, 0.22) 1px, transparent 1px);
+  background-size:
+    6px 8px,
+    14px 64px;
+  background-repeat: repeat-y;
+  background-position:
+    right 0 top 0,
+    right 0 top 0;
+}
+
+/* Engineering grid, fading downward. */
+@utility tex-grid {
+  background-image:
+    linear-gradient(to right, rgba(236, 231, 220, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 231, 220, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+
+/* Diagonal hatching. */
+@utility tex-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(28, 31, 36, 0.16) 0 2px,
+    transparent 2px 10px
+  );
+}
+
+/* Segmented meter track (like a test runner progress bar). */
+@utility meter-segments {
+  background-image: repeating-linear-gradient(to right, currentColor 0 10px, transparent 10px 13px);
+}
+
+/* Printer's crop marks at the four corners of an element. */
+@utility crop-marks {
+  --m: rgba(236, 231, 220, 0.45);
+  background:
+    linear-gradient(var(--m), var(--m)) top left / 14px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) top right / 14px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom left / 14px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom right / 14px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom right / 1px 14px no-repeat;
+}
+
+/* Diff "added" highlight for inline text. */
+@utility ins-mark {
+  background: linear-gradient(to top, transparent 0 16%, rgba(200, 242, 109, 0.26) 16% 50%, transparent 50%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- Load sequence (CSS only, ends visible, works without JS) ---------- */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+@keyframes mark-in {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+.rise-in {
+  animation: rise-in 600ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+/* Headline lines slide up from behind a mask. */
+.line-mask {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-mask > span {
+  display: inline-block;
+  animation: line-up 800ms cubic-bezier(0.2, 0.75, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+}
+.draw-down {
+  transform-origin: top;
+  animation: draw-down 1400ms cubic-bezier(0.6, 0, 0.2, 1) both 100ms;
+}
+.type-in {
+  animation: type-in 360ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 55ms + 700ms);
+}
+.ins-anim {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: mark-in 700ms cubic-bezier(0.6, 0, 0.2, 1) both 1050ms;
 }
 
 /* Scroll reveal: hidden only when JS is running, shown once in view. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
   transition:
-    opacity 400ms ease-out,
-    transform 400ms ease-out;
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.1, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 .js [data-reveal][data-shown] {
   opacity: 1;
   transform: none;
-}
-
-/* Hero load stagger: pure CSS, ends visible, works without JS. */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-.rise-in {
-  animation: rise-in 420ms ease-out both;
-  animation-delay: calc(var(--i, 0) * 70ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .rise-in {
-    animation: none;
-  }
 }
 
 /* FAQ answers are force-mounted for SEO; hide closed ones. */
@@ -169,62 +315,22 @@
   display: none;
 }
 [data-slot="accordion-content"][data-state="open"] {
-  animation: accordion-open 180ms ease-out;
+  animation: rise-in 220ms ease-out;
 }
-@keyframes accordion-open {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* ---------- Textures ---------- */
-
-/* Film grain over the whole page (static, no animation). */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Blueprint grid, faded out from the top. */
-@utility tex-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: -1px -1px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 80%);
-}
-
-/* Dot matrix. */
-@utility tex-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1.3px);
-  background-size: 20px 20px;
-}
-
-/* Diagonal hatching for bands. */
-@utility tex-hatch {
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.035) 0 1px,
-    transparent 1px 9px
-  );
-}
-
-/* Soft light pool in the accent hue. */
-@utility tex-glow {
-  background:
-    radial-gradient(40rem 26rem at 78% 18%, rgba(143, 179, 255, 0.13), transparent 70%),
-    radial-gradient(30rem 20rem at 8% 90%, rgba(126, 226, 168, 0.05), transparent 70%);
-}
-
-/* A hairline that fades at both ends. */
-@utility rule-fade {
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--border) 15%, var(--border) 85%, transparent);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }

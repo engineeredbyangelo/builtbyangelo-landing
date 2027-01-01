@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Anybody, Martian_Mono, Newsreader } from "next/font/google"
 import { MotionProvider } from "@/components/motion-provider"
 import { seo } from "@/content/landing"
 import "./globals.css"
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
+// Display: Anybody, set wide. Body: Newsreader. Code and labels: Martian Mono.
+const display = Anybody({ variable: "--font-anybody", subsets: ["latin"], axes: ["wdth"] })
+const serif = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"] })
+const mono = Martian_Mono({ variable: "--font-martian", subsets: ["latin"], axes: ["wdth"] })
 
 // Set NEXT_PUBLIC_SITE_URL to the page's full public URL (including any repo
 // path on GitHub Pages). It drives the canonical URL and absolute image URLs.
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#14171c",
+  themeColor: "#2a2e35",
   colorScheme: "dark",
 }
 
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${display.variable} ${serif.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -10,7 +10,7 @@ export function TimelineLine({ className }: { className?: string }) {
   const reduce = useReducedMotion()
   return (
     <div ref={ref} className={className} aria-hidden="true">
-      <div className="absolute inset-0 bg-border" />
+      <div className="absolute inset-0 bg-paper/12" />
       <motion.div
         className="absolute inset-0 origin-top bg-brand lg:origin-left"
         initial={reduce ? false : { scale: 0 }}
