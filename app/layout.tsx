@@ -7,12 +7,16 @@ import "./globals.css"
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] })
 
-// Set NEXT_PUBLIC_SITE_URL once the deployment domain is known; it drives the
-// canonical URL and absolute Open Graph image URLs.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+// Set NEXT_PUBLIC_SITE_URL to the page's full public URL (including any repo
+// path on GitHub Pages). It drives the canonical URL and absolute image URLs.
+// metadataBase is the origin only, because Next.js already prefixes image
+// URLs with basePath.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/?$/, "/")
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
+  ...(siteUrl
+    ? { metadataBase: new URL(new URL(siteUrl).origin), alternates: { canonical: siteUrl } }
+    : {}),
   title: seo.title,
   description: seo.description,
   openGraph: {

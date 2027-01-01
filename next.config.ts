@@ -1,9 +1,22 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
+
+// GitHub Pages build: a fully static export served under the repo path.
+// The workflow sets GITHUB_PAGES=true and PAGES_BASE_PATH (e.g. "/builtbyangelo-landing").
+// Static export doesn't support Cache Components or Partial Prefetching, so
+// they are only enabled for regular (server) builds.
+const isPages = process.env.GITHUB_PAGES === "true"
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(isPages
+    ? {
+        output: "export",
+        basePath: process.env.PAGES_BASE_PATH || undefined,
+        trailingSlash: true,
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+      }),
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +25,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

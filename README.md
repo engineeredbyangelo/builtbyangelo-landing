@@ -15,11 +15,25 @@ npm run build && npm start
 - `lib/links.ts`: booking, social, project and source URLs (the only place they're defined).
 - `components/sections/*`: the ten sections, in page order in `app/page.tsx`. Sections are server components; only the diff, setup tabs, checklist, estimator, agent loop, FAQ, bar chart, timeline line and mobile nav are client components.
 - `components/ui/*`: shadcn/ui components (new-york v4).
-- `app/opengraph-image.tsx`, `app/twitter-image.tsx`: generated social preview.
+- `app/opengraph-image.png`, `app/twitter-image.png`: social preview (static files, so they work in the static export).
 
-## Before deploying
+## Deploying to GitHub Pages
 
-- Set `NEXT_PUBLIC_SITE_URL` (for example `https://builtbyangelo.com`). It sets the canonical URL and makes the Open Graph image URL absolute. Without it the build warns and uses localhost.
+`.github/workflows/deploy-pages.yml` builds a static export and deploys it on every push to `main`.
+
+One-time setup: in the repository on GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**. Then re-run the workflow from the **Actions** tab (or push to `main`).
+
+The workflow sets `GITHUB_PAGES=true`, which switches `next.config.ts` to `output: "export"` with the repo path as `basePath`, and sets `NEXT_PUBLIC_SITE_URL` from the Pages URL. To test the export locally:
+
+```bash
+GITHUB_PAGES=true PAGES_BASE_PATH=/builtbyangelo-landing npm run build   # writes ./out
+```
+
+With a custom domain, Pages reports an empty base path and the site is served from the root automatically.
+
+## Before deploying elsewhere
+
+- Set `NEXT_PUBLIC_SITE_URL` to the page's full public URL (for example `https://builtbyangelo.com`). It sets the canonical URL and makes the Open Graph image URL absolute. Without it the build warns and uses localhost.
 - Have a lawyer review the guarantee wording before it goes into a contract.
 
 ## Notes
