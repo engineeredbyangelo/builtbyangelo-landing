@@ -35,11 +35,6 @@ export function About() {
               {p}
             </p>
           ))}
-          <blockquote className="mt-10 border-l-[3px] border-lime pl-6">
-            <p className="font-wide text-[1.3rem] leading-[1.15] font-extrabold tracking-tight uppercase sm:text-[1.6rem]">
-              {about.pullQuote}
-            </p>
-          </blockquote>
           <ul className="mt-10 flex flex-wrap gap-2" aria-label="Stack">
             {about.stack.map((s) => (
               <li key={s} className="rounded-[3px] bg-graphite-3 px-2.5 py-1.5 font-mono text-[11px] text-paper/80 ring-1 ring-paper/12">
