@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
-import auditreadyPipeline from "@/assets/builds/auditready-pipeline.webp"
-import contextopsOverview from "@/assets/builds/contextops-overview.webp"
+import auditreadyHero from "@/assets/builds/auditready-hero.webp"
 import contextopsPolicies from "@/assets/builds/contextops-policies.webp"
 import specmirrorHero from "@/assets/builds/specmirror-hero.webp"
 import yokenTerminal from "@/assets/builds/yoken-terminal.webp"
@@ -17,9 +16,9 @@ import { AgentLoop } from "./agent-loop"
 
 const alsoShots = {
   auditready: {
-    src: auditreadyPipeline,
-    alt: "AuditReady's audit trail: a control, policy, task and evidence file linked in a chain that ends in a SOC 2 audit pack.",
-    fit: "object-contain bg-[#f7fbfb] p-3 sm:p-5",
+    src: auditreadyHero,
+    alt: "The AuditReady product page: SOC 2 and ISO 27001 compliance tracking for small tech teams.",
+    fit: "object-cover object-top",
   },
   specmirror: {
     src: specmirrorHero,
@@ -116,20 +115,14 @@ export function Builds() {
             </div>
           </div>
         </Reveal>
-        <Reveal className="relative mt-10 min-w-0 pt-8 sm:mt-12 sm:pt-16">
+        <Reveal className="relative mt-10 min-w-0 sm:mt-12">
           <div aria-hidden="true" className="absolute inset-x-10 top-10 -z-10 h-2/3 bg-[radial-gradient(closest-side,rgba(255,106,69,0.12),transparent)]" />
-          <BrowserFrame
-            src={contextopsOverview}
-            alt=""
-            className="absolute top-0 right-0 hidden w-[72%] opacity-40 [mask-image:linear-gradient(to_bottom,#000_30%,transparent_75%)] sm:block"
-            sizes="(min-width: 1024px) 50vw, 70vw"
-          />
           <BrowserFrame
             src={contextopsPolicies}
             alt="The ContextOps demo workspace, marked as read-only sample data: versioned instruction policies with their published version, status and owner."
             url="contextops.one/app/policies"
             plate="PL. 02 — ContextOps"
-            className="relative w-full bg-graphite sm:w-[84%]"
+            className="relative w-full"
             sizes="(min-width: 1024px) 60vw, 100vw"
           />
         </Reveal>
