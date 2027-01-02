@@ -40,18 +40,7 @@ export function Hero() {
       <div className="container-page relative">
         <div aria-hidden="true" className="tex-ruler draw-down pointer-events-none absolute inset-y-0 left-7 hidden w-[14px] lg:block" />
         <div className="pt-12 pb-20 lg:pt-20 lg:pb-28 lg:pl-20">
-          <div className="rise-in flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] text-muted-foreground" style={v(0)}>
-            <span className="inline-flex items-center gap-2 rounded-[3px] bg-lime px-1.5 py-0.5 font-semibold text-graphite-3">
-              <span aria-hidden="true">+</span>
-              {hero.eyebrow.split(" · ")[0]}
-            </span>
-            <span>
-              <span className="sr-only">· </span>
-              {hero.eyebrow.split(" · ").slice(1).join(" · ")}
-            </span>
-          </div>
-
-          <div className="mt-7">
+          <div>
             <Headline />
           </div>
 
