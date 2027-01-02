@@ -233,7 +233,7 @@
 
 /* Diff "added" highlight for inline text. */
 @utility ins-mark {
-  background: linear-gradient(to top, transparent 0 16%, rgba(200, 242, 109, 0.26) 16% 50%, transparent 50%);
+  background: linear-gradient(to top, transparent 0 20%, rgba(200, 242, 109, 0.26) 20% 57%, transparent 57%);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
