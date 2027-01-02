@@ -357,11 +357,13 @@ export const about = {
   paragraphs: [
     "Before building full-time, I spent 3.5+ years in B2B software sales as an SDR at AI-first companies, including Jasper. I saw how companies evaluate and buy software: what stakeholders care about, where projects break down, and how to keep technical work tied to business outcomes.",
     "I work primarily with TypeScript, Python, and Next.js, using Supabase, Cloudflare, and PostgreSQL as needed. I use coding agents and agentic workflows to move faster, then write, review, and harden the code myself so the result is production-ready and maintainable.",
-    "AI accelerates the process; engineering judgment decides what ships. I work remotely with clients who want someone who can own the implementation while still speaking the language of the business. If you're looking for a developer who understands both the technical work and the operational reality of running a product, I'm US-based and focused on building systems that support growth.",
+    "AI accelerates the process; engineering judgment decides what ships. I work remotely with clients who want someone who can own the implementation while still speaking the language of the business.",
+    "If you're looking for a developer who understands both the technical work and the operational reality of running a product, I'm US-based and focused on building systems that support growth.",
   ],
   portraitAlt: "Angelo Applewhite",
   location: "Charlotte, NC · Remote, US clients",
   stack: ["TypeScript", "Python", "Next.js", "Supabase", "Cloudflare", "PostgreSQL"],
+  agents: ["Coding Agents", "Agentic Workflows", "Claude Code", "Cursor", "Pi", "Astra"],
 }
 
 export const faq = {

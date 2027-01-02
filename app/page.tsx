@@ -56,10 +56,10 @@ export default function Page() {
         <Offer />
         <Process />
         <Pricing />
-        <Guarantee />
         <Builds />
         <About />
         <Faq />
+        <Guarantee />
         <FinalCta />
       </main>
       <SiteFooter />

@@ -7,7 +7,7 @@ import { about } from "@/content/landing"
 
 export function About() {
   return (
-    <SectionShell id="about" index="07" labelledBy="about-title">
+    <SectionShell id="about" index="06" labelledBy="about-title">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="about-title">{about.heading}</SectionHeading>
@@ -35,16 +35,26 @@ export function About() {
               {p}
             </p>
           ))}
-          <ul className="mt-10 flex flex-wrap gap-2" aria-label="Stack">
-            {about.stack.map((s) => (
-              <li key={s} className="rounded-[3px] bg-graphite-3 px-2.5 py-1.5 font-mono text-[11px] text-paper/80 ring-1 ring-paper/12">
-                <span aria-hidden="true" className="mr-1.5 text-lime">
-                  +
-                </span>
-                {s}
-              </li>
+          <div className="mt-10 grid gap-2">
+            {[
+              { label: "Stack", items: about.stack },
+              { label: "Agent tooling", items: about.agents },
+            ].map((row) => (
+              <ul key={row.label} aria-label={row.label} className="grid grid-cols-2 gap-2 min-[480px]:grid-cols-3">
+                {row.items.map((s) => (
+                  <li
+                    key={s}
+                    className="flex items-center rounded-[3px] bg-graphite-3 px-2.5 py-1.5 font-mono text-[11px] text-paper/80 ring-1 ring-paper/12"
+                  >
+                    <span aria-hidden="true" className="mr-1.5 text-lime">
+                      +
+                    </span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </Reveal>
       </div>
     </SectionShell>

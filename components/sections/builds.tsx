@@ -43,7 +43,7 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
 export function Builds() {
   const { yoken, contextops, findings } = builds
   return (
-    <SectionShell id="proof" index="06" labelledBy="proof-title">
+    <SectionShell id="proof" index="05" labelledBy="proof-title">
       <Reveal className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-16">
         <SectionHeading id="proof-title">{builds.heading}</SectionHeading>
         <p className="border-l-[3px] border-lime pl-5 text-[1.25rem] leading-[1.5] text-paper/90 italic sm:text-[1.4rem]">

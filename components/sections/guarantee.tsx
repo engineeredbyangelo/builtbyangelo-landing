@@ -8,7 +8,7 @@ export function Guarantee() {
   return (
     <SectionShell
       id="guarantee"
-      index="05"
+      index="08"
       labelledBy="guarantee-title"
       tone="inverse"
       className="tex-hatch bg-brand text-graphite-3 selection:bg-graphite-3 selection:text-brand"
